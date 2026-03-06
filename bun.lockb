@@ -1,0 +1,113 @@
+import { Link } from "react-router-dom";
+import { CalendarDays, MapPin, Users, BookOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Layout from "@/components/Layout";
+import heroBanner from "@/assets/hero-banner.jpg";
+
+const Index = () => {
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={heroBanner} alt="KSMDB College Campus" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/60 to-foreground/30" />
+        </div>
+        <div className="relative container mx-auto px-4 py-24 md:py-36">
+          <div className="max-w-2xl space-y-6">
+            <p className="text-accent font-semibold tracking-widest uppercase text-sm">
+              Two Day Multidisciplinary National Seminar (Hybrid Mode)
+            </p>
+            <h1 className="text-5xl md:text-7xl font-black text-primary-foreground leading-[1.05]" style={{ fontFamily: "var(--font-heading)" }}>
+              Bodhi <span className="text-accent">2026</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-primary-foreground/90 font-light leading-relaxed" style={{ fontFamily: "var(--font-heading)" }}>
+              Future Fusion: Sustainability Across Disciplines
+            </p>
+            <div className="flex flex-wrap gap-4 text-primary-foreground/80 text-sm">
+              <span className="flex items-center gap-1.5"><CalendarDays size={16} /> March 17–18, 2026</span>
+              <span className="flex items-center gap-1.5"><MapPin size={16} /> KSMDB College, Sasthamcotta</span>
+            </div>
+            <div className="flex gap-3 pt-2">
+              <Button asChild size="lg" className="font-semibold">
+                <Link to="/registration">Register Now</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="font-semibold bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20">
+                <Link to="/schedule">View Schedule</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About BODHI */}
+      <section className="container mx-auto px-4 py-16 md:py-24">
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          <h2 className="section-heading">About <span className="gradient-text">BODHI</span></h2>
+          <p className="section-subheading mx-auto leading-relaxed">
+            The present global scenario underscores an urgent need for sustainability-focused development and interdisciplinary research. Challenges related to climate change, environmental degradation, social inequality, economic resilience, and technological transitions require integrated solutions across disciplines.
+          </p>
+          <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            KSMDB College is organizing BODHI 2026 with the theme <strong className="text-foreground">"Future Fusion: Sustainability Across Disciplines"</strong>. The seminar creates a common academic platform where perspectives from Languages, Sciences, Social Sciences, Commerce, and Applied Sciences converge to address sustainability challenges.
+          </p>
+        </div>
+      </section>
+
+      {/* Quick stats */}
+      <section className="bg-card border-y">
+        <div className="container mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[
+            { icon: BookOpen, label: "Disciplines", value: "5" },
+            { icon: Users, label: "Invited Lectures", value: "5+" },
+            { icon: CalendarDays, label: "Days", value: "2" },
+            { icon: MapPin, label: "Venue", value: "KSMDB" },
+          ].map((s) => (
+            <div key={s.label} className="space-y-2">
+              <s.icon className="mx-auto text-primary" size={28} />
+              <p className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>{s.value}</p>
+              <p className="text-sm text-muted-foreground">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About College */}
+      <section className="container mx-auto px-4 py-16 md:py-24">
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          <h2 className="section-heading">About the College</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            KSMDB College, Sasthamcotta, established in 1964 in Kunnathur Taluk, is a distinguished centre of higher education in South Kerala. Managed by the Travancore Devaswom Board and affiliated to the University of Kerala, the institution offers 17 Undergraduate, 7 Postgraduate, 2 Ph.D., and 2 Diploma programmes, serving approximately 1,700 students across diverse disciplines.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            Re-accredited with an <strong className="text-foreground">A+ Grade by NAAC</strong>, the college is committed to academic distinction, research-oriented learning, and social responsibility.
+          </p>
+        </div>
+      </section>
+
+      {/* Patrons */}
+      <section className="bg-card border-y">
+        <div className="container mx-auto px-4 py-12 text-center space-y-6">
+          <h2 className="section-heading">Patrons</h2>
+          <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            {[
+              { name: "Sri. K. Jayakumar IAS", role: "Hon. President, Travancore Devaswom Board" },
+              { name: "Adv. P.D. Santhosh Kumar", role: "Hon. Member, Travancore Devaswom Board" },
+              { name: "Sri K. Raju (Ex. MLA)", role: "Hon. Member, Travancore Devaswom Board" },
+            ].map((p) => (
+              <div key={p.name} className="warm-card text-center">
+                <p className="font-bold">{p.name}</p>
+                <p className="text-sm text-muted-foreground">{p.role}</p>
+              </div>
+            ))}
+          </div>
+          <div className="pt-4 space-y-1">
+            <p className="text-sm text-muted-foreground">Principal & Professor: <strong className="text-foreground">Prof. (Dr). K.S. Anil Kumar</strong></p>
+            <p className="text-sm text-muted-foreground">Convenor, BODHI 2026: <strong className="text-foreground">Dr. Meera A.P.</strong></p>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Index;
